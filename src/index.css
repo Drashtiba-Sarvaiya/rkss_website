@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f6f8fb;
+  --navy-primary: #0b1b34;
+  --navy-deep: #071224;
+  --navy-elevated: #112647;
+  --gold-accent: #c59b3b;
+  --gold-bright: #dfba62;
+  --ink-primary: #0f172a;
+  --ink-muted: #475569;
+  --border-hairline: #e2e8f0;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-gujarati: "Noto Sans Gujarati", "Manrope", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+    background-color: var(--surface-canvas);
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="gu"] {
+    font-family: var(--font-gujarati);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[lang="gu"] h1,
+  html[lang="gu"] h2,
+  html[lang="gu"] h3,
+  html[lang="gu"] h4,
+  html[lang="gu"] .font-display {
+    font-family: var(--font-gujarati);
+    line-height: 1.35;
+  }
+
+  html[lang="gu"] p,
+  html[lang="gu"] li,
+  html[lang="gu"] label,
+  html[lang="gu"] dd {
+    line-height: 1.78;
+  }
+
+  /* Keep the English brand wordmark crisp in Plus Jakarta Sans even in Gujarati mode */
+  .brand-wordmark {
+    font-family: var(--font-display) !important;
+    letter-spacing: -0.015em;
+  }
+
+  .tabular-figures {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural grid texture for deep-navy framing */
+.navy-architectural-grid {
+  background-color: var(--navy-primary);
+  background-image:
+    linear-gradient(to right, rgba(197, 155, 59, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 155, 59, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

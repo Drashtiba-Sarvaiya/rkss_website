@@ -1,0 +1,6 @@
+{
+  "name": "Raj Khodiyar Security Services",
+  "description": "Bilingual (English & Gujarati) corporate website for Raj Khodiyar Security Services (R.K.S.S.), a PSARA-licensed security agency headquartered in Bhavnagar serving Bhavnagar and surrounding areas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
